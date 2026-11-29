@@ -1021,21 +1021,87 @@ Deze stap is opgedeeld in kleine stukjes. Doe ze in volgorde en test na elk stuk
 
 - Zorg dat je lijst bewaard blijft als je de pagina ververst.
 
+Deze stap is opgedeeld in kleine stukjes. Doe ze in volgorde en test na elk stukje.
+
+**32a: Eerst lezen**
+
+- Lees op MDN hoe `localStorage` werkt, en wat SSR (server-side rendering) betekent in SvelteKit.
+
 <details>
 <summary>💡 Hint</summary>
 
-- Gebruik `localStorage` (MDN). Je kunt daar alleen tekst in opslaan, dus zoek op `JSON.stringify` en `JSON.parse`.
-- ⚠️ SvelteKit draait je code eerst op de **server**, en daar bestaat `localStorage` niet. Wat zegt de foutmelding?
-- Met `browser` uit `$app/env` kun je controleren waar je code draait.
-- Om automatisch op te slaan zodra de lijst verandert, kun je `$effect` gebruiken. Lees in de docs wanneer je `$effect` juist **niet** moet gebruiken.
+- `localStorage` kan alleen tekst opslaan. Zoek op `JSON.stringify` en `JSON.parse`.
+- Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
+- Docs: https://svelte.dev/docs/kit/page-options#ssr
+
+</details>
+
+- [x] Je kunt in eigen woorden uitleggen waarom je code op twee plekken draait: op de server én in de browser
+
+**32b: Een localStorage-helper**
+
+- Maak in `src/lib/helpers/` een helper met twee functies: één om een waarde op te slaan onder een sleutel en één om die weer op te halen. De helper weet niets van je lijst. Hij werkt voor elke soort data.
+
+<details>
+<summary>💡 Hint</summary>
+
+- Het omzetten naar tekst en weer terug (`JSON.stringify` en `JSON.parse`) hoort in de helper, zodat de rest van je code daar niets mee te maken heeft.
+- Je ophaalfunctie krijgt een standaardwaarde mee. Wanneer geef je die terug?
+  - als de code op de server draait (`browser` uit `$app/env`)
+  - als `getItem` niets vindt: wat geeft het dan terug?
+  - als de tekst geen geldige JSON is: wat doet `JSON.parse` met `"hallo"`? Zoek op `try...catch`.
+- Hoe zorg je dat je ophaalfunctie het juiste type teruggeeft? Zoek op TypeScript generics.
+- Docs: https://svelte.dev/docs/kit/$app-env
+
+</details>
+
+- [x] Je kunt de helper in een pagina importeren zonder fouten, en hij crasht niet op de server
+
+**32c: Opslaan**
+
+- Gebruik je helper om de lijst op te slaan zodra hij verandert.
+
+<details>
+<summary>💡 Hint</summary>
+
+- Welke methodes in je class veranderen de lijst? Daar moet het opslaan gebeuren.
+- Je kunt ook `$effect` gebruiken. Lees in de docs waar een `$effect` mag staan, en of dat in een `.svelte.ts`-bestand zomaar werkt. Wanneer moet je `$effect` juist **niet** gebruiken?
 - Docs: https://svelte.dev/docs/svelte/$effect
+
+</details>
+
+- [x] In DevTools (tabblad Application → Local Storage) zie je je lijst staan als tekst
+
+**32d: Inladen**
+
+- Gebruik je helper om de opgeslagen lijst in te lezen als beginwaarde.
+
+<details>
+<summary>💡 Hint</summary>
+
+- Gebruik één sleutelnaam en zet die niet op twee plekken als losse tekst neer.
+- Test de randgevallen: verwijder de waarde in DevTools, of verander hem in iets onzinnigs, en ververs dan de pagina.
+
+</details>
+
+- [x] Na een refresh staat je lijst er nog
+- [x] Met een lege of kapotte waarde start je app gewoon met een lege lijst
+
+**32e: Testen**
+
+- Voeg een paar films en series toe, ververs de pagina en kijk overal rond: de detailpagina, de kaarten op de homepage en de console.
+
+<details>
+<summary>💡 Hint</summary>
+
+- De server weet niets van je `localStorage`. Zie je direct na het laden heel even de verkeerde knoptekst? Waarom gebeurt dat? (Je hoeft dit nog niet op te lossen.)
 
 </details>
 
 **Klaar als…**
 
-- [ ] Na een refresh staat alles nog in je lijst
-- [ ] Er staan geen fouten in de terminal of de browserconsole
+- [x] Na een refresh staat alles nog in je lijst
+- [x] Er staan geen fouten in de terminal of de browserconsole
 
 ---
 
