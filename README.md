@@ -1124,8 +1124,8 @@ Deze stap is opgedeeld in kleine stukjes. Doe ze in volgorde en test na elk stuk
 
 **Klaar als…**
 
-- [ ] Mijn lijst toont je opgeslagen items
-- [ ] Verwijder je een item, dan verdwijnt het meteen
+- [x] Mijn lijst toont je opgeslagen items
+- [x] Verwijder je een item, dan verdwijnt het meteen
 
 ---
 

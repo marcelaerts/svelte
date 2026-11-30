@@ -7,8 +7,14 @@ function isSameItem(a: MediaItem, b: MediaItem) {
   return a.id === b.id && a.type === b.type;
 }
 
+function loadItems(): MediaItem[] {
+  const items = getFromStorage(STORAGE_KEY, []);
+  if (!Array.isArray(items)) return [];
+  return items;
+}
+
 class MyList {
-  items = $state<MediaItem[]>(getFromStorage(STORAGE_KEY, []));
+  items = $state<MediaItem[]>(loadItems());
 
   has(item: MediaItem) {
     return this.items.some((listItem) => isSameItem(listItem, item));

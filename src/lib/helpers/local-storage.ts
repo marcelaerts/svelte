@@ -15,5 +15,10 @@ export const getFromStorage = <T>(key: string, fallback: T): T => {
 
 export const saveToStorage = <T>(key: string, value: T): void => {
   if (!browser) return;
-  localStorage.setItem(key, JSON.stringify(value));
+
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (error) {
+    console.error(error);
+  }
 };

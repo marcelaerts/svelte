@@ -1,6 +1,7 @@
 <script lang="ts">
   import SearchXIcon from '@lucide/svelte/icons/search-x';
-  import { MediaCard } from '#lib/components/MediaCard/index.ts';
+  import { EmptyState } from '#lib/components/EmptyState/index.ts';
+  import { MediaGrid } from '#lib/components/MediaGrid/index.ts';
   import { SITE_NAME } from '#lib/constants.ts';
   import type { PageProps } from './$types';
 
@@ -21,22 +22,16 @@
         Waar ben je naar op zoek?
       {/if}
     </h1>
-    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7">
-      {#each data.results as result (`${result.type}+${result.id}`)}
-        <MediaCard item={result} />
-      {:else}
+    <MediaGrid items={data.results}>
+      {#snippet empty()}
         {#if data.searchValue}
-          <div
-            class="col-span-full flex flex-col items-center gap-3 rounded-lg border border-dashed border-border px-6 py-16 text-center"
-          >
-            <SearchXIcon class="size-10 text-muted-foreground" aria-hidden="true" />
-            <p class="text-lg font-semibold">Geen resultaten gevonden</p>
-            <p class="text-sm text-muted-foreground">
-              Controleer de spelling of probeer een andere zoekterm.
-            </p>
-          </div>
+          <EmptyState
+            description="Controleer de spelling of probeer een andere zoekterm."
+            icon={SearchXIcon}
+            title="Geen resultaten gevonden"
+          />
         {/if}
-      {/each}
-    </div>
+      {/snippet}
+    </MediaGrid>
   </section>
 </main>
