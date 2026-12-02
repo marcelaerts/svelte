@@ -20,6 +20,6 @@
 <Header />
 <NavigationLoader />
 
-<main class="min-h-screen scroll-mt-24 overflow-x-clip md:scroll-mt-16" id="main-content">
+<main class="min-h-screen overflow-x-clip" id="main-content">
   {@render children()}
 </main>

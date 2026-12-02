@@ -21,11 +21,45 @@
   function toggleDescription() {
     showDescription = !showDescription;
   }
+
+  function scrollCardIntoView(event: FocusEvent & { currentTarget: EventTarget & HTMLElement }) {
+    if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget))
+      return;
+    event.currentTarget.scrollIntoView({ block: 'nearest' });
+  }
 </script>
 
 <article
-  class="group relative overflow-hidden rounded-lg bg-card text-card-foreground ring-1 ring-border transition hover:scale-105 has-focus-visible:scale-105"
+  class="group relative scroll-my-4 overflow-hidden rounded-lg bg-card text-card-foreground ring-1 ring-border transition hover:scale-105 has-focus-visible:scale-105"
+  onfocusin={scrollCardIntoView}
 >
+  <button
+    aria-label="In mijn lijst {item.title}"
+    aria-pressed={isInList}
+    class="absolute top-2 left-2 z-20 inline-flex size-7 cursor-pointer items-center justify-center rounded-full bg-background/70 text-foreground backdrop-blur-sm transition hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none active:scale-95 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+    type="button"
+    onclick={() => myList.toggle(item)}
+  >
+    {#if isInList}
+      <CheckIcon class="size-4" aria-hidden="true" />
+    {:else}
+      <PlusIcon class="size-4" aria-hidden="true" />
+    {/if}
+  </button>
+
+  {#if item.overview}
+    <button
+      aria-controls="{uid}-description"
+      aria-expanded={showDescription}
+      aria-label="Meer info over {item.title}"
+      class="absolute top-2 right-2 z-20 inline-flex size-7 cursor-pointer items-center justify-center rounded-full bg-background/70 text-foreground backdrop-blur-sm transition hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none active:scale-95 aria-expanded:bg-primary aria-expanded:text-primary-foreground"
+      onclick={toggleDescription}
+      type="button"
+    >
+      <EllipsisIcon class="size-4" aria-hidden="true" />
+    </button>
+  {/if}
+
   <div class="aspect-2/3 bg-muted">
     {#if posterUrl}
       <img
@@ -61,31 +95,4 @@
       Bekijk {item.title}
     </a>
   </div>
-
-  <button
-    aria-label="In mijn lijst {item.title}"
-    aria-pressed={isInList}
-    class="absolute top-2 left-2 z-10 inline-flex size-7 cursor-pointer items-center justify-center rounded-full bg-background/70 text-foreground backdrop-blur-sm transition hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none active:scale-95 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
-    type="button"
-    onclick={() => myList.toggle(item)}
-  >
-    {#if isInList}
-      <CheckIcon class="size-4" aria-hidden="true" />
-    {:else}
-      <PlusIcon class="size-4" aria-hidden="true" />
-    {/if}
-  </button>
-
-  {#if item.overview}
-    <button
-      aria-controls="{uid}-description"
-      aria-expanded={showDescription}
-      aria-label="Meer info over {item.title}"
-      class="absolute top-2 right-2 z-10 inline-flex size-7 cursor-pointer items-center justify-center rounded-full bg-background/70 text-foreground backdrop-blur-sm transition hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none active:scale-95 aria-expanded:bg-primary aria-expanded:text-primary-foreground"
-      onclick={toggleDescription}
-      type="button"
-    >
-      <EllipsisIcon class="size-4" aria-hidden="true" />
-    </button>
-  {/if}
 </article>
