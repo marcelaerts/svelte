@@ -1,6 +1,6 @@
 <script lang="ts">
   import { imageUrl } from '#lib/helpers/tmdb-images.ts';
-  import type { CastMember } from '#lib/types/tmdb.ts';
+  import type { CastMember } from '#lib/types/tmdb/index.ts';
 
   interface Props {
     actor: CastMember;

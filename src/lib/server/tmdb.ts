@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { TMDB_TOKEN } from '$app/env/private';
 import type { GenreRow, MediaItem } from '#lib/types/media.ts';
-import type { GenreListResponse, Movie, PaginatedResponse, Serie } from '#lib/types/tmdb.ts';
+import type { GenreListResponse, Movie, PaginatedResponse, Serie } from '#lib/types/tmdb/index.ts';
 
 const BASE_URL = 'https://api.themoviedb.org/3';
 const options = {

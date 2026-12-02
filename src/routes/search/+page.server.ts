@@ -1,5 +1,5 @@
 import { movieToMediaItem, serieToMediaItem, tmdbApi } from '#lib/server/tmdb.ts';
-import type { PaginatedResponse, SearchResult } from '#lib/types/tmdb.ts';
+import type { PaginatedResponse, SearchResult } from '#lib/types/tmdb/index.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url }) => {
