@@ -23,10 +23,6 @@ export type Genre = {
   name: string;
 };
 
-export type GenreListResponse = {
-  genres: Genre[];
-};
-
 export type Videos = {
   results: Video[];
 };
@@ -48,10 +44,6 @@ export type MovieDetails = Movie & {
   videos: Videos;
 };
 
-export type MovieListResponse = {
-  results: Movie[];
-};
-
 export type Serie = {
   backdrop_path: string | null;
   first_air_date: string;
@@ -69,10 +61,6 @@ export type SerieDetails = Serie & {
   videos: Videos;
 };
 
-export type SerieListResponse = {
-  results: Serie[];
-};
-
 export type MovieSearchResult = Movie & {
   media_type: 'movie';
 };
@@ -85,6 +73,16 @@ export type PersonSearchResult = {
   media_type: 'person';
 };
 
-export type SearchListResponse = {
-  results: (MovieSearchResult | SerieSearchResult | PersonSearchResult)[];
+export type SearchResult = MovieSearchResult | SerieSearchResult | PersonSearchResult;
+
+// List responses
+export type PaginatedResponse<T> = {
+  page: number;
+  results: T[];
+  total_pages: number;
+  total_results: number;
+};
+
+export type GenreListResponse = {
+  genres: Genre[];
 };

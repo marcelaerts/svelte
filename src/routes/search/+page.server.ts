@@ -1,5 +1,5 @@
 import { movieToMediaItem, serieToMediaItem, tmdbApi } from '#lib/server/tmdb.ts';
-import type { SearchListResponse } from '#lib/types/tmdb.ts';
+import type { PaginatedResponse, SearchResult } from '#lib/types/tmdb.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url }) => {
@@ -11,7 +11,7 @@ export const load: PageServerLoad = async ({ url }) => {
     query: searchValue
   };
 
-  const searchResults = await tmdbApi<SearchListResponse>(endpoint, queryParams);
+  const searchResults = await tmdbApi<PaginatedResponse<SearchResult>>(endpoint, queryParams);
   const results = searchResults.results
     .filter((result) => result.media_type !== 'person')
     .map((result) =>

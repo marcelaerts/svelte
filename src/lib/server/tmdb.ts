@@ -1,13 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { TMDB_TOKEN } from '$app/env/private';
 import type { GenreRow, MediaItem } from '#lib/types/media.ts';
-import type {
-  GenreListResponse,
-  Movie,
-  MovieListResponse,
-  Serie,
-  SerieListResponse
-} from '#lib/types/tmdb.ts';
+import type { GenreListResponse, Movie, PaginatedResponse, Serie } from '#lib/types/tmdb.ts';
 
 const BASE_URL = 'https://api.themoviedb.org/3';
 const options = {
@@ -62,13 +56,13 @@ export const getGenreRows = async (type: 'movie' | 'tv'): Promise<GenreRow[]> =>
   return Promise.all(
     genres.slice(0, 5).map(async (genre) => {
       if (type === 'tv') {
-        const series = await tmdbApi<SerieListResponse>(`/discover/${type}`, {
+        const series = await tmdbApi<PaginatedResponse<Serie>>(`/discover/${type}`, {
           with_genres: String(genre.id)
         });
         return { id: genre.id, title: genre.name, items: series.results.map(serieToMediaItem) };
       }
 
-      const movies = await tmdbApi<MovieListResponse>(`/discover/${type}`, {
+      const movies = await tmdbApi<PaginatedResponse<Movie>>(`/discover/${type}`, {
         with_genres: String(genre.id)
       });
       return { id: genre.id, title: genre.name, items: movies.results.map(movieToMediaItem) };
