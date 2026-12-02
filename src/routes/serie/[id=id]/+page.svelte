@@ -2,7 +2,7 @@
   import CheckIcon from '@lucide/svelte/icons/check';
   import PlayIcon from '@lucide/svelte/icons/play';
   import PlusIcon from '@lucide/svelte/icons/plus';
-  import { ActorCard } from '#lib/components/ActorCard/index.ts';
+  import { CastSection } from '#lib/components/CastSection/index.ts';
   import { Rating } from '#lib/components/Rating/index.ts';
   import { Badge } from '#lib/components/ui/badge/index.ts';
   import * as Dialog from '#lib/components/ui/dialog/index.ts';
@@ -195,14 +195,4 @@
   </div>
 </section>
 
-<section class="mx-auto flex max-w-7xl flex-col gap-5 px-6 pt-4 pb-16 md:px-12">
-  <h2 class="text-2xl font-bold tracking-tight md:text-3xl">Cast</h2>
-
-  <ul class="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-    {#each actors as actor (actor.credit_id)}
-      <li>
-        <ActorCard {actor} />
-      </li>
-    {/each}
-  </ul>
-</section>
+<CastSection {actors} />
