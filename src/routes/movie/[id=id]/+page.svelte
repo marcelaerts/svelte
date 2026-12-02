@@ -4,6 +4,7 @@
   import PlusIcon from '@lucide/svelte/icons/plus';
   import { CastSection } from '#lib/components/CastSection/index.ts';
   import { Rating } from '#lib/components/Rating/index.ts';
+  import { TrailerDialog } from '#lib/components/TrailerDialog/index.ts';
   import { Badge } from '#lib/components/ui/badge/index.ts';
   import * as Dialog from '#lib/components/ui/dialog/index.ts';
   import { SITE_NAME } from '#lib/constants.ts';
@@ -22,23 +23,6 @@
   );
   let isInList = $derived(myList.has(data.mediaItem));
 </script>
-
-{#snippet trailerDialog(videoKey: string)}
-  <Dialog.Content
-    class="gap-0 overflow-hidden bg-black px-3 pt-14 pb-3 ring-foreground/15 sm:max-w-5xl sm:px-4 sm:pb-4"
-  >
-    <Dialog.Title class="sr-only">Trailer van {movie.title}</Dialog.Title>
-    <div class="aspect-video w-full overflow-hidden rounded-md">
-      <iframe
-        src="https://www.youtube.com/embed/{videoKey}?autoplay=1"
-        title="Trailer van {movie.title}"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-        class="h-full w-full border-0"
-      ></iframe>
-    </div>
-  </Dialog.Content>
-{/snippet}
 
 <svelte:head>
   <title>{movie.title} · {SITE_NAME}</title>
@@ -115,8 +99,7 @@
                   <PlayIcon class="ml-1 size-7 fill-current lg:size-9" />
                 </span>
               </Dialog.Trigger>
-
-              {@render trailerDialog(trailer.key)}
+              <TrailerDialog title={movie.title} videoKey={trailer.key} />
             </Dialog.Root>
           {/if}
         </div>
@@ -174,8 +157,7 @@
               <PlayIcon class="size-5 fill-current" />
               Trailer afspelen
             </Dialog.Trigger>
-
-            {@render trailerDialog(trailer.key)}
+            <TrailerDialog title={movie.title} videoKey={trailer.key} />
           </Dialog.Root>
         {/if}
 
