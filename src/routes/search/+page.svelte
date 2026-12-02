@@ -12,26 +12,24 @@
   <title>Zoeken · {SITE_NAME}</title>
 </svelte:head>
 
-<main class="min-h-screen">
-  <section class="grid grid-cols-1 gap-10 px-6 py-8 md:px-12">
-    <h1 class="text-3xl font-bold tracking-tight md:text-4xl">
+<section class="grid grid-cols-1 gap-10 px-6 py-8 md:px-12">
+  <h1 class="text-3xl font-bold tracking-tight md:text-4xl">
+    {#if data.searchValue}
+      <span class="text-muted-foreground">Resultaten voor</span>
+      <span class="text-primary">“{data.searchValue}”</span>
+    {:else}
+      Waar ben je naar op zoek?
+    {/if}
+  </h1>
+  <MediaGrid items={data.results}>
+    {#snippet empty()}
       {#if data.searchValue}
-        <span class="text-muted-foreground">Resultaten voor</span>
-        <span class="text-primary">“{data.searchValue}”</span>
-      {:else}
-        Waar ben je naar op zoek?
+        <EmptyState
+          description="Controleer de spelling of probeer een andere zoekterm."
+          icon={SearchXIcon}
+          title="Geen resultaten gevonden"
+        />
       {/if}
-    </h1>
-    <MediaGrid items={data.results}>
-      {#snippet empty()}
-        {#if data.searchValue}
-          <EmptyState
-            description="Controleer de spelling of probeer een andere zoekterm."
-            icon={SearchXIcon}
-            title="Geen resultaten gevonden"
-          />
-        {/if}
-      {/snippet}
-    </MediaGrid>
-  </section>
-</main>
+    {/snippet}
+  </MediaGrid>
+</section>

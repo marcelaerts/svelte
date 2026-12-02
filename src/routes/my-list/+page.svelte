@@ -17,19 +17,17 @@
   <title>Mijn lijst · {SITE_NAME}</title>
 </svelte:head>
 
-<main class="min-h-screen">
-  <section class="grid grid-cols-1 gap-10 px-6 py-8 md:px-12">
-    <h1 class="text-3xl font-bold tracking-tight md:text-4xl">Mijn lijst</h1>
-    <MediaGrid items={myList.items}>
-      {#snippet empty()}
-        {#if isMounted}
-          <EmptyState
-            description="Voeg films en series toe om ze hier terug te zien."
-            icon={ListXIcon}
-            title="Mijn lijst is leeg"
-          />
-        {/if}
-      {/snippet}
-    </MediaGrid>
-  </section>
-</main>
+<section class="grid grid-cols-1 gap-10 px-6 py-8 md:px-12">
+  <h1 class="text-3xl font-bold tracking-tight md:text-4xl">Mijn lijst</h1>
+  <MediaGrid items={myList.items}>
+    {#snippet empty()}
+      {#if isMounted}
+        <EmptyState
+          description="Voeg films en series toe om ze hier terug te zien."
+          icon={ListXIcon}
+          title="Mijn lijst is leeg"
+        />
+      {/if}
+    {/snippet}
+  </MediaGrid>
+</section>

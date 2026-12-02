@@ -27,7 +27,7 @@
     aria-hidden="true"
   ></div>
 
-  <main class="relative flex flex-1 flex-col">
+  <div class="relative flex flex-1 flex-col">
     <section
       class="relative flex flex-1 flex-col items-center justify-center gap-6 px-6 pb-24 text-center"
     >
@@ -52,5 +52,5 @@
         Foutcode: <span class="font-semibold text-foreground/90 normal-case">{error.status}</span>
       </p>
     </section>
-  </main>
+  </div>
 </div>
