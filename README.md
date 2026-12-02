@@ -1151,7 +1151,7 @@ Deze stap is opgedeeld in kleine stukjes. Doe ze in volgorde en test na elk stuk
 
 **Klaar als…**
 
-- [ ] Alles werkt op een schermbreedte van 375px
+- [x] Alles werkt op een schermbreedte van 375px
 
 ---
 

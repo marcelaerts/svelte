@@ -17,9 +17,9 @@
   <title>{heading} · {SITE_NAME}</title>
 </svelte:head>
 
-<div class="relative flex min-h-[calc(100dvh-4rem)] flex-col">
+<div class="relative flex min-h-[calc(100dvh-6rem)] flex-col md:min-h-[calc(100dvh-4rem)]">
   <div
-    class="pointer-events-none absolute inset-x-0 -top-16 bottom-0 bg-[radial-gradient(ellipse_at_top,color-mix(in_oklch,var(--color-primary)_30%,transparent),transparent_60%)]"
+    class="pointer-events-none absolute inset-x-0 -top-24 bottom-0 bg-[radial-gradient(ellipse_at_top,color-mix(in_oklch,var(--color-primary)_30%,transparent),transparent_60%)] md:-top-16"
     aria-hidden="true"
   ></div>
   <div

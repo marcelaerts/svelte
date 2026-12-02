@@ -33,7 +33,7 @@
 </script>
 
 <header
-  class="sticky top-0 z-40 flex h-16 items-center gap-4 border-b border-border bg-background/80 px-6 backdrop-blur-md md:gap-10 md:px-12"
+  class="sticky top-0 z-40 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border bg-background/80 px-6 pt-3 pb-2 backdrop-blur-md md:h-16 md:flex-nowrap md:gap-10 md:px-12 md:py-0"
 >
   <a
     href={resolve('/')}
@@ -41,7 +41,9 @@
   >
     {SITE_NAME}
   </a>
-  <nav class="min-w-0 flex-1 scrollbar-none overflow-x-auto">
+  <nav
+    class="order-last -mx-3 min-w-0 basis-full scrollbar-none overflow-x-auto md:order-none md:mx-0 md:flex-1 md:basis-auto"
+  >
     <ul class="flex items-center gap-1 md:gap-2">
       {#each NAV_LINKS as link (link.href)}
         <li>
@@ -54,7 +56,12 @@
       {/each}
     </ul>
   </nav>
-  <form method="get" action={resolve('/search')} role="search" class="relative shrink-0">
+  <form
+    method="get"
+    action={resolve('/search')}
+    role="search"
+    class="relative ml-auto shrink-0 md:ml-0"
+  >
     <label for="search" class="sr-only">Zoeken</label>
     <SearchIcon
       class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-foreground/50"
@@ -66,7 +73,7 @@
       type="search"
       placeholder="Zoeken..."
       value={page.url.searchParams.get('q')}
-      class="h-9 w-36 rounded-full border border-border bg-foreground/5 pr-3 pl-9 text-sm text-foreground transition-[width,background-color] placeholder:text-foreground/50 focus:w-56 focus:bg-background focus:ring-2 focus:ring-primary focus:outline-none md:w-48 md:focus:w-64"
+      class="h-9 w-36 rounded-full border border-border bg-foreground/5 pr-3 pl-9 text-sm text-foreground transition-[width,background-color] placeholder:text-foreground/50 focus:w-48 focus:bg-background focus:ring-2 focus:ring-primary focus:outline-none md:w-48 md:focus:w-64"
       oninput={(e) => search(e.currentTarget.value)}
     />
   </form>

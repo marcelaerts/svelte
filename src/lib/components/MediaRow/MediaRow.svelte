@@ -20,7 +20,7 @@
 >
   <div class="mb-4 flex items-center justify-between gap-4">
     <h2 class="text-xl font-semibold">{title}</h2>
-    <div class="flex gap-2">
+    <div class="hidden gap-2 md:flex">
       <Carousel.Previous class="static" />
       <Carousel.Next class="static" />
     </div>
@@ -28,7 +28,7 @@
 
   <Carousel.Content>
     {#each items as item (`${item.type}+${item.id}`)}
-      <Carousel.Item class="basis-1/2 md:basis-1/3 lg:basis-1/5 xl:basis-1/7">
+      <Carousel.Item class="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/7">
         <MediaCard {item} />
       </Carousel.Item>
     {/each}
