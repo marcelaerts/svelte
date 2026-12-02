@@ -1,4 +1,4 @@
-export type Actor = {
+export type CastMember = {
   character: string;
   credit_id: string;
   name: string;
@@ -15,7 +15,7 @@ export type Video = {
 };
 
 export type Credits = {
-  cast: Actor[];
+  cast: CastMember[];
 };
 
 export type Genre = {
@@ -76,13 +76,13 @@ export type PersonSearchResult = {
 export type SearchResult = MovieSearchResult | SerieSearchResult | PersonSearchResult;
 
 // List responses
+export type GenreListResponse = {
+  genres: Genre[];
+};
+
 export type PaginatedResponse<T> = {
   page: number;
   results: T[];
   total_pages: number;
   total_results: number;
-};
-
-export type GenreListResponse = {
-  genres: Genre[];
 };

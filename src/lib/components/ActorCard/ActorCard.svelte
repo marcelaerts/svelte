@@ -1,9 +1,9 @@
 <script lang="ts">
   import { imageUrl } from '#lib/helpers/tmdb-images.ts';
-  import type { Actor } from '#lib/types/tmdb.ts';
+  import type { CastMember } from '#lib/types/tmdb.ts';
 
   interface Props {
-    actor: Actor;
+    actor: CastMember;
   }
   let { actor }: Props = $props();
   let profileUrl = $derived(imageUrl({ path: actor.profile_path }));
