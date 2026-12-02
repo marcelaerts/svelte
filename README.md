@@ -1129,7 +1129,7 @@ Deze stap is opgedeeld in kleine stukjes. Doe ze in volgorde en test na elk stuk
 
 ---
 
-## Module 9: Afronden
+## Module 9: Afwerken
 
 ### Stap 34: Responsive
 
@@ -1180,7 +1180,158 @@ Deze stap is opgedeeld in kleine stukjes. Doe ze in volgorde en test na elk stuk
 
 ---
 
-### Stap 36: Controleren en bouwen
+## Module 10: Verder bouwen (bonus)
+
+### Stap 36: Een pagina per acteur
+
+**Doel:** Een nieuwe detailpagina bouwen met alles wat je al kent.
+
+**Opdracht:**
+
+- Maak een pagina `/person/[id]` met foto, naam, geboortedatum en biografie van een acteur.
+- Toon daaronder de films en series waarin die persoon speelde.
+- Maak de ActorCards op de detailpagina's klikbaar, zodat ze naar deze pagina linken.
+
+<details>
+<summary>💡 Hint</summary>
+
+- Zoek in de docs op het endpoint `person/{person_id}`. Met `append_to_response` haal je in één request ook `combined_credits` op.
+- `combined_credits` bevat films én series door elkaar, net als `search/multi`. Welke helper had je ook alweer om er `MediaItem`s van te maken?
+- Je hebt al een param matcher voor ids. Kun je die hergebruiken?
+- Sommige acteurs hebben honderden credits. Sorteer ze (bijvoorbeeld op populariteit) en toon er een beperkt aantal.
+- Een ActorCard klikbaar maken: denk aan hoe je de hele MediaCard klikbaar hebt gemaakt, zonder een `<a>` om alles heen te zetten.
+
+</details>
+
+**Klaar als…**
+
+- [ ] `/person/287` toont Brad Pitt met foto en biografie
+- [ ] Je ziet zijn bekendste films en series, en die zijn klikbaar
+- [ ] Vanaf de cast op een film- of seriepagina kom je op de acteurspagina
+- [ ] Een onbekend id geeft je nette 404-pagina
+
+---
+
+### Stap 37: Seizoenen en afleveringen
+
+**Doel:** Werken met geneste routes en meerdere route-parameters.
+
+**Opdracht:**
+
+- Toon op de seriepagina een lijst met seizoenen.
+- Maak een pagina `/serie/[id]/season/[number]` met alle afleveringen van dat seizoen: titel, nummer, beschrijving en een still (screenshot).
+
+<details>
+<summary>💡 Hint</summary>
+
+- De seizoenen zitten al in de response van `tv/{series_id}` (het veld `seasons`). Daar hoef je niets extra's voor op te halen.
+- Voor de afleveringen zoek je in de docs op `tv/{series_id}/season/{season_number}`.
+- Een map in een map (`serie/[id=id]/season/[number]`) geeft je twee params. Hoe heten ze in je load-functie?
+- Seizoen `0` bestaat soms: dat zijn de "Specials". Werkt je param matcher daarmee?
+- Je hebt nu op twee pagina's dezelfde serie-informatie nodig. Zou een `+layout.server.ts` in `serie/[id=id]` je dubbel werk besparen?
+
+</details>
+
+**Klaar als…**
+
+- [ ] Op de seriepagina zie je alle seizoenen, met poster en aantal afleveringen
+- [ ] Klik je op een seizoen, dan zie je de afleveringen
+- [ ] Je kunt terug naar de serie
+- [ ] Een seizoen dat niet bestaat geeft een 404
+
+---
+
+### Stap 38: Meer laden
+
+**Doel:** Extra data ophalen zonder de pagina te herladen.
+
+**Opdracht:**
+
+- Maak per genre een pagina (bijvoorbeeld `/movies/genre/[id]`) met een grid van films.
+- Zet onder het grid een knop "Meer laden" die de volgende pagina van TMDB eronder plakt.
+
+<details>
+<summary>💡 Hint</summary>
+
+- TMDB geeft per keer 20 resultaten. Met de query-parameter `page` vraag je de volgende 20 op. In de response staan ook `page` en `total_pages`.
+- Je TMDB-token mag niet naar de browser. Hoe haal je vanuit de browser toch data op? Kijk naar een `+server.ts` (een API-route) in de docs: https://svelte.dev/docs/kit/routing#server
+- De eerste pagina laad je gewoon in je load-functie. De volgende pagina's plak je er in de browser achteraan. Waar bewaar je die lijst, zodat de nieuwe items erbij komen?
+- Wat moet de knop doen terwijl hij aan het laden is? En als er geen pagina's meer zijn?
+- Kan dezelfde film twee keer in je lijst komen? Wat zegt Svelte dan over je keyed `{#each}`?
+- Extra: maak er "infinite scroll" van met een `IntersectionObserver` in een _attachment_ (`{@attach}`).
+
+</details>
+
+**Klaar als…**
+
+- [ ] Een genrepagina toont de eerste 20 films
+- [ ] "Meer laden" voegt er 20 aan toe zonder de pagina te herladen
+- [ ] Tijdens het laden kun je niet nog een keer klikken
+- [ ] Op de laatste pagina verdwijnt de knop
+
+---
+
+### Stap 39: Filteren en sorteren
+
+**Doel:** Filters in de URL bewaren, zodat je ze kunt delen.
+
+**Opdracht:**
+
+- Voeg op je genrepagina filters toe: een jaartal en een sortering (populair, best beoordeeld, nieuwste).
+- Een gefilterde pagina heeft een eigen URL, zoals `/movies/genre/28?year=2020&sort=vote_average.desc`.
+
+<details>
+<summary>💡 Hint</summary>
+
+- Zoek in de docs op het endpoint `discover/movie`. Kijk naar `with_genres`, `primary_release_year` en `sort_by`.
+- Je hebt bij zoeken al gezien dat een `<form method="GET">` invoer in de URL zet. Dat werkt ook met een `<select>`.
+- Valideer wat er in de URL staat: wat gebeurt er als iemand `?sort=hack` intypt?
+- Sorteer je op beoordeling, dan krijg je films met één stem en een 10. Kijk naar `vote_count.gte`.
+- Werkt "Meer laden" uit stap 38 nog met je filters? En wat gebeurt er met de al geladen items als je een filter verandert?
+- Extra: laat de filters direct werken als je iets kiest, zonder op een knop te drukken.
+
+</details>
+
+**Klaar als…**
+
+- [ ] Je kunt filteren op jaar en sorteren op drie manieren
+- [ ] De filters staan in de URL, en die URL werkt ook in een nieuw tabblad
+- [ ] Een ongeldige waarde in de URL laat de pagina niet crashen
+- [ ] "Meer laden" houdt rekening met je filters
+
+---
+
+### Stap 40: Animaties
+
+**Doel:** Je app tot leven brengen met Svelte's ingebouwde transities.
+
+**Opdracht:**
+
+- Laat items in Mijn lijst netjes verdwijnen als je ze verwijdert, en laat de rest soepel opschuiven.
+- Voeg minstens één andere animatie toe, bijvoorbeeld bij het openen van de beschrijving op een MediaCard of bij het inladen van extra items.
+
+<details>
+<summary>💡 Hint</summary>
+
+- Lees de docs over `transition:`, `in:` en `out:`: https://svelte.dev/docs/svelte/transition
+- Voor het opschuiven van de overgebleven items heb je `animate:` nodig: https://svelte.dev/docs/svelte/animate. Daarvoor moet je `{#each}` een key hebben.
+- Kijk in `svelte/transition` welke transities er al zijn (`fade`, `fly`, `scale`…) en in `svelte/easing` voor de snelheidscurves.
+- Animaties zijn niet voor iedereen fijn. Svelte houdt zelf geen rekening met `prefers-reduced-motion`. Hoe zorg je dat de animaties dan uit gaan?
+- Een transitie speelt standaard niet af bij de eerste render. Lees wat `|global` en de optie `intro` doen als je dat wél wilt.
+
+</details>
+
+**Klaar als…**
+
+- [ ] Een verwijderd item verdwijnt met een animatie, en de rest schuift soepel op
+- [ ] Er is minstens één andere animatie
+- [ ] Met "verminderde beweging" aan zijn de animaties uit
+
+---
+
+## Module 11: Afronden
+
+### Stap 41: Controleren en bouwen
 
 **Doel:** Je app klaarmaken voor productie.
 
@@ -1205,7 +1356,7 @@ Deze stap is opgedeeld in kleine stukjes. Doe ze in volgorde en test na elk stuk
 
 ---
 
-### Stap 37 (bonus): Online zetten
+### Stap 42 (bonus): Online zetten
 
 **Doel:** Je werk laten zien aan de wereld.
 
@@ -1230,10 +1381,4 @@ Deze stap is opgedeeld in kleine stukjes. Doe ze in volgorde en test na elk stuk
 
 ## 🏁 Klaar!
 
-Gefeliciteerd! Je hebt een complete SvelteKit-app gebouwd. Zin in meer? Probeer dan eens:
-
-- Filteren en sorteren op genre of jaar
-- "Infinite scroll" of een knop "Meer laden" (TMDB-lijsten hebben een `page`-parameter)
-- Een pagina per acteur (`/person/[id]`)
-- Seizoenen en afleveringen van een serie
-- Animaties met Svelte's `transition:` (https://svelte.dev/docs/svelte/transition)
+Gefeliciteerd! Je hebt een complete SvelteKit-app gebouwd, van de eerste route tot een app die online staat. Bedenk nu zelf wat je nog wilt bouwen: je weet hoe het moet. 🍿
