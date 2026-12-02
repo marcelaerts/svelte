@@ -21,6 +21,12 @@
       Waar ben je naar op zoek?
     {/if}
   </h1>
+  {#if data.results.length}
+    <h2 class="-mt-8 text-sm font-medium text-muted-foreground md:text-base">
+      {data.results.length}
+      {data.results.length === 1 ? 'resultaat' : 'resultaten'}
+    </h2>
+  {/if}
   <MediaGrid items={data.results}>
     {#snippet empty()}
       {#if data.searchValue}

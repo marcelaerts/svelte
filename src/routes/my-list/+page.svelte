@@ -19,6 +19,12 @@
 
 <section class="grid grid-cols-1 gap-10 px-6 py-8 md:px-12">
   <h1 class="text-3xl font-bold tracking-tight md:text-4xl">Mijn lijst</h1>
+  {#if myList.items.length}
+    <h2 class="-mt-8 text-sm font-medium text-muted-foreground md:text-base">
+      {myList.items.length}
+      {myList.items.length === 1 ? 'titel' : 'titels'}
+    </h2>
+  {/if}
   <MediaGrid items={myList.items}>
     {#snippet empty()}
       {#if isMounted}

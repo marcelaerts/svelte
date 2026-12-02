@@ -1176,7 +1176,7 @@ Deze stap is opgedeeld in kleine stukjes. Doe ze in volgorde en test na elk stuk
 
 **Klaar als…**
 
-- [ ] Je Lighthouse Accessibility-score is 90 of hoger
+- [x] Je Lighthouse Accessibility-score is 90 of hoger
 
 ---
 
