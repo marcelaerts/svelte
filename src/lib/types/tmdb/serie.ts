@@ -16,3 +16,7 @@ export type SerieDetails = Serie & {
   number_of_seasons: number;
   videos: Videos;
 };
+
+export type SerieResult = Serie & {
+  media_type: 'tv';
+};

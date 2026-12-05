@@ -16,3 +16,7 @@ export type MovieDetails = Movie & {
   runtime: number | null;
   videos: Videos;
 };
+
+export type MovieResult = Movie & {
+  media_type: 'movie';
+};
