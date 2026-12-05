@@ -1,6 +1,7 @@
 export type CastMember = {
   character: string;
   credit_id: string;
+  id: number;
   name: string;
   profile_path: string | null;
 };

@@ -1205,10 +1205,10 @@ Deze stap is opgedeeld in kleine stukjes. Doe ze in volgorde en test na elk stuk
 
 **Klaar als…**
 
-- [ ] `/person/287` toont Brad Pitt met foto en biografie
-- [ ] Je ziet zijn bekendste films en series, en die zijn klikbaar
-- [ ] Vanaf de cast op een film- of seriepagina kom je op de acteurspagina
-- [ ] Een onbekend id geeft je nette 404-pagina
+- [x] `/person/287` toont Brad Pitt met foto en biografie
+- [x] Je ziet zijn bekendste films en series, en die zijn klikbaar
+- [x] Vanaf de cast op een film- of seriepagina kom je op de acteurspagina
+- [x] Een onbekend id geeft je nette 404-pagina
 
 ---
 

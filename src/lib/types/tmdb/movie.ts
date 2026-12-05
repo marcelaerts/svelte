@@ -4,6 +4,7 @@ export type Movie = {
   backdrop_path: string | null;
   id: number;
   overview: string;
+  popularity: number;
   poster_path: string | null;
   release_date: string;
   title: string;
