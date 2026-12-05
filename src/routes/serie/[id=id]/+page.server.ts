@@ -1,4 +1,4 @@
-import { serieToMediaItem, tmdbApi } from '#lib/server/tmdb.ts';
+import { tmdbApi, toMediaItem } from '#lib/server/tmdb.ts';
 import type { SerieDetails } from '#lib/types/tmdb/index.ts';
 import type { PageServerLoad } from './$types';
 
@@ -11,5 +11,5 @@ export const load: PageServerLoad = async ({ params }) => {
 
   const serie = await tmdbApi<SerieDetails>(endpoint, queryParams);
 
-  return { serie, mediaItem: serieToMediaItem(serie) };
+  return { serie, mediaItem: toMediaItem(serie) };
 };

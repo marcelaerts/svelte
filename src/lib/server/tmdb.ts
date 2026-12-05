@@ -11,7 +11,7 @@ const options = {
   }
 };
 
-export const movieToMediaItem = (movie: Movie): MediaItem => ({
+const movieToMediaItem = (movie: Movie): MediaItem => ({
   backdropPath: movie.backdrop_path,
   id: movie.id,
   overview: movie.overview,
@@ -21,7 +21,7 @@ export const movieToMediaItem = (movie: Movie): MediaItem => ({
   voteAverage: movie.vote_average
 });
 
-export const serieToMediaItem = (serie: Serie): MediaItem => ({
+const serieToMediaItem = (serie: Serie): MediaItem => ({
   backdropPath: serie.backdrop_path,
   id: serie.id,
   overview: serie.overview,
@@ -30,6 +30,12 @@ export const serieToMediaItem = (serie: Serie): MediaItem => ({
   type: 'serie',
   voteAverage: serie.vote_average
 });
+
+export const toMediaItem = (item: Movie | Serie): MediaItem => {
+  if ('title' in item) return movieToMediaItem(item);
+
+  return serieToMediaItem(item);
+};
 
 export const tmdbApi = async <T>(
   endpoint: string,
@@ -59,13 +65,13 @@ export const getGenreRows = async (type: 'movie' | 'tv'): Promise<GenreRow[]> =>
         const series = await tmdbApi<PaginatedResponse<Serie>>(`/discover/${type}`, {
           with_genres: String(genre.id)
         });
-        return { id: genre.id, title: genre.name, items: series.results.map(serieToMediaItem) };
+        return { id: genre.id, title: genre.name, items: series.results.map(toMediaItem) };
       }
 
       const movies = await tmdbApi<PaginatedResponse<Movie>>(`/discover/${type}`, {
         with_genres: String(genre.id)
       });
-      return { id: genre.id, title: genre.name, items: movies.results.map(movieToMediaItem) };
+      return { id: genre.id, title: genre.name, items: movies.results.map(toMediaItem) };
     })
   );
 };

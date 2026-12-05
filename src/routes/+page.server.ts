@@ -1,4 +1,4 @@
-import { movieToMediaItem, serieToMediaItem, tmdbApi } from '#lib/server/tmdb.ts';
+import { tmdbApi, toMediaItem } from '#lib/server/tmdb.ts';
 import type { Movie, PaginatedResponse, Serie } from '#lib/types/tmdb/index.ts';
 import type { PageServerLoad } from './$types';
 
@@ -12,10 +12,10 @@ export const load: PageServerLoad = async () => {
   const randomTrendingIndex = Math.floor(Math.random() * trendingMovies.results.length);
   const heroMovie = trendingMovies.results[randomTrendingIndex];
   return {
-    trendingMovies: trendingMovies.results.map(movieToMediaItem),
-    popularMovies: popularMovies.results.map(movieToMediaItem),
-    topRatedMovies: topRatedMovies.results.map(movieToMediaItem),
-    popularSeries: popularSeries.results.map(serieToMediaItem),
+    trendingMovies: trendingMovies.results.map(toMediaItem),
+    popularMovies: popularMovies.results.map(toMediaItem),
+    topRatedMovies: topRatedMovies.results.map(toMediaItem),
+    popularSeries: popularSeries.results.map(toMediaItem),
     heroMovie
   };
 };

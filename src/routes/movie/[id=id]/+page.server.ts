@@ -1,4 +1,4 @@
-import { movieToMediaItem, tmdbApi } from '#lib/server/tmdb.ts';
+import { tmdbApi, toMediaItem } from '#lib/server/tmdb.ts';
 import type { MovieDetails } from '#lib/types/tmdb/index.ts';
 import type { PageServerLoad } from './$types';
 
@@ -11,5 +11,5 @@ export const load: PageServerLoad = async ({ params }) => {
 
   const movie = await tmdbApi<MovieDetails>(endpoint, queryParams);
 
-  return { movie, mediaItem: movieToMediaItem(movie) };
+  return { movie, mediaItem: toMediaItem(movie) };
 };
