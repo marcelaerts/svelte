@@ -98,9 +98,9 @@ In `data.ts` staan de films, series, genres en credits. Kijk daar eerst even ron
 
 ## Stap 4: strings en getallen
 
-- [ ] 4a `getTopRating`
-- [ ] 4b `getNextPageUrl`
-- [ ] 4c `findById`
+- [x] 4a `getTopRating`
+- [x] 4b `getNextPageUrl`
+- [x] 4c `findById`
 
 **Waarom:** alles wat uit een URL, een formulier of `localStorage` komt, is een **string**. Ook als het eruitziet als een getal. `'10'` en `10` lijken in een log op elkaar, maar gedragen zich heel anders.
 
