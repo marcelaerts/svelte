@@ -31,9 +31,9 @@ In `data.ts` staan de films, series, genres en credits. Kijk daar eerst even ron
 
 ## Stap 1: lees de testoutput
 
-- [ ] 1a `getHighlyRated`
-- [ ] 1b `getAverageScore`
-- [ ] 1c `formatRuntime`
+- [x] 1a `getHighlyRated`
+- [x] 1b `getAverageScore`
+- [x] 1c `formatRuntime`
 
 **Waarom:** de foutmelding vertelt je meestal al bijna alles. Vitest laat zien welke test faalde, wat er verwacht werd (`Expected`), wat de functie teruggaf (`Received`) en op welke regel. Wie dat goed leest, hoeft veel minder te gokken.
 
