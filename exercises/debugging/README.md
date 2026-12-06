@@ -174,8 +174,8 @@ In `data.ts` staan de films, series, genres en credits. Kijk daar eerst even ron
 
 ## Stap 7: breakpoints
 
-- [ ] 7a `uniqueById`
-- [ ] 7b `getPage`
+- [x] 7a `uniqueById`
+- [x] 7b `getPage`
 
 **Waarom:** met een breakpoint zet je de code **stil** op één regel. Je ziet dan alle variabelen tegelijk en loopt regel voor regel verder. Handig bij loops en callbacks, waar je anders tientallen logs nodig hebt.
 
