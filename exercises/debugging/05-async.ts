@@ -14,25 +14,25 @@ const loadResults = async (fetchFn: typeof fetch, url: string): Promise<Movie[]>
 // 5a. Haalt één film op. Kent TMDB de film niet (status 404), dan null.
 export const getMovie = async (fetchFn: typeof fetch, id: number): Promise<Movie | null> => {
   const response = await fetchFn(`${API_URL}/movie/${id}`);
+  if (!response.ok) return null;
   return response.json();
 };
 
 // 5b. Haalt meerdere films op, in dezelfde volgorde als `ids`.
 export const getMovies = async (fetchFn: typeof fetch, ids: number[]): Promise<Movie[]> => {
-  const result: Movie[] = [];
-
-  ids.forEach(async (id) => {
+  const promises = ids.map(async (id) => {
     const response = await fetchFn(`${API_URL}/movie/${id}`);
-    result.push(await response.json());
+    return response.json();
   });
+  const movies = await Promise.all(promises);
 
-  return result;
+  return movies;
 };
 
 // 5c. Trending films. Gaat er iets mis (geen internet, TMDB down), dan een lege lijst.
 export const getTrending = async (fetchFn: typeof fetch): Promise<Movie[]> => {
   try {
-    return loadResults(fetchFn, `${API_URL}/trending/movie/week`);
+    return await loadResults(fetchFn, `${API_URL}/trending/movie/week`);
   } catch {
     return [];
   }

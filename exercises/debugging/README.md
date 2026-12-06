@@ -119,9 +119,9 @@ In `data.ts` staan de films, series, genres en credits. Kijk daar eerst even ron
 
 ## Stap 5: async
 
-- [ ] 5a `getMovie`
-- [ ] 5b `getMovies`
-- [ ] 5c `getTrending`
+- [x] 5a `getMovie`
+- [x] 5b `getMovies`
+- [x] 5c `getTrending`
 
 **Waarom:** bij `fetch` gaat het vaak mis op plekken die je niet ziet: een 404 die gewoon doorloopt, of code die niet wacht. De tests gebruiken een nep-`fetch` (bovenaan het testbestand), zodat ze niet echt naar TMDB gaan. Lees die eerst: wat geeft hij terug bij een onbekende film?
 
