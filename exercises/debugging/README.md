@@ -52,9 +52,9 @@ In `data.ts` staan de films, series, genres en credits. Kijk daar eerst even ron
 
 ## Stap 2: `console.log`
 
-- [ ] 2a `getMoviesWithGenre`
-- [ ] 2b `getTotalRuntime`
-- [ ] 2c `searchMovies`
+- [x] 2a `getMoviesWithGenre`
+- [x] 2b `getTotalRuntime`
+- [x] 2c `searchMovies`
 
 **Waarom:** soms zegt de foutmelding alleen dát het fout is (`[]` in plaats van twee films), maar niet waarom. Dan kijk je naar de waarden **onderweg**. Vitest toont je `console.log` gewoon in de testoutput, boven de test die hem aanriep.
 
