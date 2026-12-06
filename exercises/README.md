@@ -13,3 +13,5 @@ Losse cursussen naast de Netflix-app, elk gericht op één onderwerp dat in de h
 Volg ze bij voorkeur in deze volgorde. Begin met cursus 1: de werkwijze die je daar leert, gebruik je in alle andere cursussen.
 
 Alleen één stap draaien? Zet het stapnummer erachter, bijvoorbeeld `pnpm exercises:arrays 03`.
+
+Liever visueel? Zet `--ui` erachter, bijvoorbeeld `pnpm exercises:debug --ui`. Er opent een dashboard in de browser met per stap rode en groene tests, de foutmelding en je code ernaast. Ook dit dashboard ververst zodra je opslaat.

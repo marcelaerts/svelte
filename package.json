@@ -36,6 +36,7 @@
     "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.3.0",
     "@types/node": "^26",
+    "@vitest/ui": "^5.1.2",
     "bits-ui": "^2.21.0",
     "cn": "^0.5.2",
     "embla-carousel-svelte": "^8.6.0",
