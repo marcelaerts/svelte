@@ -206,7 +206,7 @@ Lukt klikken niet? Zet `debugger;` als losse regel in je code. In de JavaScript 
 
 ## Stap 8: toepassen in je eigen app
 
-- [ ] 8a Eén bug of warning uit je eigen app
+- [x] 8a Eén bug of warning uit je eigen app
 
 Kies iets uit `src/` dat niet werkt zoals je wilt, of een warning in de terminal of browserconsole. Schrijf de vijf stappen van de vaste werkwijze voor dat probleem op:
 
