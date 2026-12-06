@@ -4,8 +4,8 @@ In je Netflix-app kom je steeds dezelfde bouwstenen tegen: `map`, `filter`, `fin
 
 ## Zo werk je
 
-1. Start de tests in een aparte terminal: `pnpm exercises`. Ze blijven draaien en lopen opnieuw zodra je opslaat.
-   Alleen één stap bekijken? `pnpm exercises 03`.
+1. Start de tests in een aparte terminal: `pnpm exercises:arrays`. Ze blijven draaien en lopen opnieuw zodra je opslaat.
+   Alleen één stap bekijken? `pnpm exercises:arrays 03`.
 2. Open het bestand van de stap (bijv. `03-filter.ts`). Elke functie gooit nu `Nog niet gemaakt`: alle tests zijn **rood**.
 3. Lees eerst de docs bij de stap. Vervang daarna de `throw` door je eigen code.
 4. Rood? **Lees de foutmelding.** Vitest laat zien wat er verwacht werd (`Expected`) en wat jij teruggaf (`Received`). Zet eventueel een `console.log` in je functie. Pas daarna om een hint vragen.

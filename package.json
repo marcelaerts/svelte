@@ -16,7 +16,11 @@
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "lint": "prettier --check . && eslint .",
     "format": "prettier --write .",
-    "exercises": "vitest --root exercises/js-arrays"
+    "exercises:debug": "vitest --root exercises/debugging",
+    "exercises:arrays": "vitest --root exercises/js-arrays",
+    "exercises:types": "vitest --root exercises/ts-types",
+    "exercises:state": "vitest --root exercises/shared-state",
+    "exercises:kit": "vitest --root exercises/sveltekit"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
