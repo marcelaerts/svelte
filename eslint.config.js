@@ -34,6 +34,11 @@ export default defineConfig(
     }
   },
   {
+    // Oefenbestanden beginnen als lege functies: parameters zijn dan nog ongebruikt.
+    files: ['exercises/**/*.ts'],
+    rules: { '@typescript-eslint/no-unused-vars': 'warn' }
+  },
+  {
     // Override or add rule settings here, such as:
     // 'svelte/button-has-type': 'error'
     rules: {}
