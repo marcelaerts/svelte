@@ -141,11 +141,11 @@ In `data.ts` staan de films, series, genres en credits. Kijk daar eerst even ron
 
 ## Stap 6: typefouten lezen
 
-- [ ] 6a `getPosterUrl`
-- [ ] 6b `getSerieLabel`
-- [ ] 6c `getReleaseYear`
-- [ ] 6d `getGenreName`
-- [ ] 6e `toMediaItem`
+- [x] 6a `getPosterUrl`
+- [x] 6b `getSerieLabel`
+- [x] 6c `getReleaseYear`
+- [x] 6d `getGenreName`
+- [x] 6e `toMediaItem`
 
 **Waarom:** TypeScript vindt veel bugs al **voordat** je de code draait. In deze stap laat Vitest TypeScript meekijken: een typefout maakt de run rood (`Unhandled Source Error` met `TypeCheckError`). Je ziet de fouten ook in VS Code (rode kronkels) of met `pnpm exec tsc -p exercises/debugging`.
 
