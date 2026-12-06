@@ -78,9 +78,9 @@ In `data.ts` staan de films, series, genres en credits. Kijk daar eerst even ron
 
 ## Stap 3: muteren
 
-- [ ] 3a `sortByRating`
-- [ ] 3b `addToList`
-- [ ] 3c `getNewestFirst`
+- [x] 3a `sortByRating`
+- [x] 3b `addToList`
+- [x] 3c `getNewestFirst`
 
 **Waarom:** sommige array-methodes veranderen de originele array. In Svelte is dat gevaarlijk: een andere component gebruikt dezelfde lijst en ziet ineens een andere volgorde, of `$state` merkt de wijziging niet op. De uitkomst lijkt goed, maar er gaat iets anders stuk.
 
