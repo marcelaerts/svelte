@@ -38,9 +38,9 @@ In `data.ts` staan de films (`movies`) en de credits (`credits`). Kijk daar eers
 
 ## Stap 2: `map`
 
-- [ ] 2a `getTitles`
-- [ ] 2b `toMovieCards`
-- [ ] 2c `getPosterUrls`
+- [x] 2a `getTitles`
+- [x] 2b `toMovieCards`
+- [x] 2c `getPosterUrls`
 
 **Waarom:** `map` zet elk item om naar iets anders. Er komt altijd precies evenveel uit als erin gaat. In je app: `toMediaItem`, `imageUrl` en elke `{#each}` over omgezette data.
 
