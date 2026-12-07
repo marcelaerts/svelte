@@ -58,10 +58,10 @@ In `data.ts` staan de films (`movies`) en de credits (`credits`). Kijk daar eers
 
 ## Stap 3: `filter`
 
-- [ ] 3a `getHighlyRated`
-- [ ] 3b `withPoster`
-- [ ] 3c `byGenre`
-- [ ] 3d `excludeIds`
+- [x] 3a `getHighlyRated`
+- [x] 3b `withPoster`
+- [x] 3c `byGenre`
+- [x] 3d `excludeIds`
 
 **Waarom:** `filter` houdt items over waarvoor de callback `true` teruggeeft. Wat eruit komt is even lang of korter. In je app: lijst-items verwijderen, zoekresultaten zonder personen.
 
