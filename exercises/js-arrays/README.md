@@ -99,9 +99,9 @@ In `data.ts` staan de films (`movies`) en de credits (`credits`). Kijk daar eers
 
 ## Stap 5: sorteren
 
-- [ ] 5a `sortByRating`
-- [ ] 5b `sortByTitle`
-- [ ] 5c `sortByNewest`
+- [x] 5a `sortByRating`
+- [x] 5b `sortByTitle`
+- [x] 5c `sortByNewest`
 
 **Waarom:** sorteren met een vergelijkfunctie. In je app: de bekendste films van een acteur.
 
