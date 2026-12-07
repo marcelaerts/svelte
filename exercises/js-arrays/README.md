@@ -19,9 +19,9 @@ In `data.ts` staan de films (`movies`) en de credits (`credits`). Kijk daar eers
 
 ## Stap 1: callbacks
 
-- [ ] 1a `isHighlyRated`
-- [ ] 1b `formatTitle`
-- [ ] 1c `keepMovies`
+- [x] 1a `isHighlyRated`
+- [x] 1b `formatTitle`
+- [x] 1c `keepMovies`
 
 **Waarom:** elke array-methode in deze cursus krijgt een functie mee (een _callback_) die hij zelf aanroept. Snap je dat, dan snap je ze allemaal. In 1c bouw je met een gewone `for...of`-loop zelf na wat `.filter` eigenlijk doet.
 
