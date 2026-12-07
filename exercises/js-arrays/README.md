@@ -79,10 +79,10 @@ In `data.ts` staan de films (`movies`) en de credits (`credits`). Kijk daar eers
 
 ## Stap 4: `find`, `some`, `every`
 
-- [ ] 4a `findById`
-- [ ] 4b `hasGenre`
-- [ ] 4c `allHavePoster`
-- [ ] 4d `isInList`
+- [x] 4a `findById`
+- [x] 4b `hasGenre`
+- [x] 4c `allHavePoster`
+- [x] 4d `isInList`
 
 **Waarom:** soms wil je geen nieuwe lijst, maar **één** film (`find`) of **één** antwoord, ja of nee (`some` en `every`). In je app: `myList.has`, een detailpagina die één item zoekt.
 
