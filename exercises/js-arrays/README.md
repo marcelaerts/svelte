@@ -119,9 +119,9 @@ In `data.ts` staan de films (`movies`) en de credits (`credits`). Kijk daar eers
 
 ## Stap 6: `Set`
 
-- [ ] 6a `countUnique`
-- [ ] 6b `uniqueGenreIds`
-- [ ] 6c `uniqueById`
+- [x] 6a `countUnique`
+- [x] 6b `uniqueGenreIds`
+- [x] 6c `uniqueById`
 
 **Waarom:** een `Set` onthoudt elke waarde maar één keer. Dat is precies wat je bij stap 36 nodig had: dubbele films van een acteur eruit, anders crasht Svelte met dubbele keys.
 
