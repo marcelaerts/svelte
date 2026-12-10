@@ -159,9 +159,9 @@ In `data.ts` staan de films (`movies`) en de credits (`credits`). Kijk daar eers
 
 ## Stap 8: methodes aan elkaar koppelen
 
-- [ ] 8a `getTopTitles`
-- [ ] 8b `toGenreRow`
-- [ ] 8c Toepassen in je app
+- [x] 8a `getTopTitles`
+- [x] 8b `toGenreRow`
+- [x] 8c Toepassen in je app
 
 **Waarom:** in echte code combineer je bovenstaande methodes achter elkaar: `.filter(...).toSorted(...).slice(...).map(...)`.
 
