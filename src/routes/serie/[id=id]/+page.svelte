@@ -8,6 +8,7 @@
   import { Badge } from '#lib/components/ui/badge/index.ts';
   import * as Dialog from '#lib/components/ui/dialog/index.ts';
   import { SITE_NAME } from '#lib/constants.ts';
+  import { findTrailer } from '#lib/helpers/find-trailer.ts';
   import { imageUrl } from '#lib/helpers/tmdb-images.ts';
   import { myList } from '#lib/state/my-list.svelte.ts';
   import type { PageProps } from './$types';
@@ -17,9 +18,7 @@
   let backdropUrl = $derived(imageUrl({ path: serie.backdrop_path, size: 'w1280' }));
   let posterUrl = $derived(imageUrl({ path: serie.poster_path, size: 'w500' }));
   let actors = $derived(serie.credits.cast.slice(0, 10));
-  let trailer = $derived(
-    serie.videos.results.find(({ site, type }) => site === 'YouTube' && type === 'Trailer')
-  );
+  let trailer = $derived(findTrailer(serie.videos.results));
   let isInList = $derived(myList.has(data.mediaItem));
 </script>
 
