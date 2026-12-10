@@ -138,10 +138,10 @@ In `data.ts` staan de films (`movies`) en de credits (`credits`). Kijk daar eers
 
 ## Stap 7: destructuring en spread
 
-- [ ] 7a `getSummary`
-- [ ] 7b `withMediaType`
-- [ ] 7c `addToList`
-- [ ] 7d `firstAndRest`
+- [x] 7a `getSummary`
+- [x] 7b `withMediaType`
+- [x] 7c `addToList`
+- [x] 7d `firstAndRest`
 
 **Waarom:** je haalt waarden uit objecten en arrays, en je maakt **nieuwe** objecten en arrays zonder de oude te veranderen. In je app: `$props()`, `myList.add` en de MovieResult-types.
 
@@ -154,7 +154,7 @@ In `data.ts` staan de films (`movies`) en de credits (`credits`). Kijk daar eers
 
 - 7a: je kunt destructuren direct op de plek van de parameter. Hoe schrijf je `const { title } = props` in Svelte?
 - 7b: `{ ...movie }` maakt een kopie. Hoe zet je er nog een veld bij?
-- 7c: wanneer geef je de lijst ongewijzigd terug? Gebruik dat als guard clause.
+- 7c: wanneer geef je de lijst ongewijzigd terug? Gebruik dat als guard clause. `isInList` staat in een ander bestand, dus die moet je eerst **importeren**. Je hoeft zelf niet te loopen: `isInList` doet dat al.
 - 7d: `const [first, ...rest] = ...` Wat staat er na het `=`-teken?
 
 ## Stap 8: methodes aan elkaar koppelen
