@@ -22,7 +22,7 @@ class MyList {
 
   add(item: MediaItem) {
     if (this.has(item)) return;
-    this.items.push(item);
+    this.items = [...this.items, item];
     saveToStorage(STORAGE_KEY, this.items);
   }
 
