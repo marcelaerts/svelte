@@ -33,9 +33,9 @@ Bestanden die je **niet** hoeft aan te passen: `data.ts`, `fake-local-storage.ts
 
 ## Stap 1: een klasse
 
-- [ ] 1a `increment`
-- [ ] 1b `decrement`
-- [ ] 1c `reset`
+- [x] 1a `increment`
+- [x] 1b `decrement`
+- [x] 1c `reset`
 
 **Waarom:** `myList` is een instantie van een klasse. Een klasse is een bouwtekening: velden (de data) en methodes (wat je ermee kunt doen). Met `new` maak je er een echt object van. Hier oefen je dat met een teller, zonder films en zonder Svelte.
 
